@@ -1,7 +1,68 @@
-//TIP 코드를 <b>실행</b>하려면 <shortcut actionId="Run"/>을(를) 누르거나
-// 에디터 여백에 있는 <icon src="AllIcons.Actions.Execute"/> 아이콘을 클릭하세요.
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
 public class Main {
+
     public static void main(String[] args) {
 
+        Scanner scanner = new Scanner(System.in);
+        boolean running = true;
+        Zoo zoo = new Zoo();
+
+        while (running) {
+            showMenu();
+            int choice = readInt(scanner, "메뉴를 선택해 주세요: ");
+
+            switch (choice) {
+                case 1:
+                    registerAnimal(scanner, zoo);
+                    break;
+            }
+        }
+    }
+
+    private static void showMenu() {
+        System.out.println();
+        System.out.println("1. 동물 등록");
+        System.out.println("2. 동물 목록 보기");
+        System.out.println("3. 동물과 놀기");
+        System.out.println("4. 먹이주기");
+        System.out.println("5. 동물 상태 확인");
+        System.out.println("6. 울음소리 듣기");
+        System.out.println("7. 종료");
+    }
+
+    private static int readInt(Scanner scanner, String message) {
+        while (true) {
+            System.out.print(message);
+            try {
+                return scanner.nextInt();
+            } catch(InputMismatchException e) {
+                System.out.println("숫자를 입력해 주세요.");
+                scanner.nextLine();
+            }
+        }
+    }
+
+    private static void registerAnimal(Scanner scanner, Zoo zoo) {
+        System.out.print("동물 이름을 입력하세요: ");
+        String name = scanner.next();
+        int age = readInt(scanner, "동물 나이를 입력하세요: ");
+        int animalType = readInt(scanner, "동물 종류를 선택하세요 (1.강아지, 2.고양이): ");
+        Animal animal;
+
+        switch (animalType) {
+            case 1:
+                animal = new Dog(name, age);
+                break;
+            case 2:
+                animal = new Cat(name, age);
+                break;
+            default:
+                System.out.println("잘못된 동물 종류입니다. 등록을 취소합니다.");
+                return;
+        }
+        zoo.addAnimal(animal);
+        System.out.println(animal.getName() + " (" + animal.getType() + ", " + animal.getAge() + "살) (이)가 등록되었습니다.");
     }
 }

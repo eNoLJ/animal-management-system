@@ -17,7 +17,7 @@ public class Zoo {
 
         for (int i = 0; i < animals.size(); i++) {
             Animal animal = animals.get(i);
-            System.out.println(i + 1 + ". " + animal.getName() + " " + animal.getAge() + " (" + animal.getType() + ")");
+            System.out.println(i + 1 + ". " + animal.getName() + " (" + animal.getType() + ", " + animal.getAge() + "살)");
         }
     }
 }
