@@ -17,6 +17,9 @@ public class Main {
                 case 1:
                     registerAnimal(scanner, zoo);
                     break;
+                case 2:
+                    zoo.showAnimals();
+                    break;
             }
         }
     }
