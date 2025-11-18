@@ -26,6 +26,9 @@ public class Main {
                 case 4:
                     feedAnimal(scanner, zoo);
                     break;
+                case 5:
+                    showAnimalStatus(scanner, zoo);
+                    break;
             }
         }
     }
@@ -105,5 +108,21 @@ public class Main {
         }
 
         animal.feed();
+    }
+
+    private static void showAnimalStatus(Scanner scanner, Zoo zoo) {
+        zoo.showAnimals();
+        if (zoo.getAnimalsSize() == 0) {
+            return;
+        }
+
+        int index = readInt(scanner, "상태를 확인할 동물을 선택하세요: ");
+        Animal animal = zoo.getAnimalByIndex(index);
+
+        if (animal == null) {
+            return;
+        }
+
+        animal.showStatus();
     }
 }
