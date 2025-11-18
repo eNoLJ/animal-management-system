@@ -3,7 +3,7 @@ import java.util.List;
 
 public class Zoo {
 
-    public List<Animal> animals = new ArrayList<Animal>();
+    private List<Animal> animals = new ArrayList<Animal>();
 
     public void addAnimal(Animal animal) {
         animals.add(animal);
@@ -19,5 +19,18 @@ public class Zoo {
             Animal animal = animals.get(i);
             System.out.println(i + 1 + ". " + animal.getName() + " (" + animal.getType() + ", " + animal.getAge() + "살)");
         }
+    }
+
+    public Animal getAnimalByIndex(int index) {
+        try {
+            return animals.get(index - 1);
+        }  catch (IndexOutOfBoundsException e) {
+            System.out.println("잘못된 번호입니다.");
+            return null;
+        }
+    }
+
+    public int  getAnimalsSize() {
+        return animals.size();
     }
 }

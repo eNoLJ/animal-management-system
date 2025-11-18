@@ -20,6 +20,9 @@ public class Main {
                 case 2:
                     zoo.showAnimals();
                     break;
+                case 3:
+                    playAnimal(scanner, zoo);
+                    break;
             }
         }
     }
@@ -67,5 +70,21 @@ public class Main {
         }
         zoo.addAnimal(animal);
         System.out.println(animal.getName() + " (" + animal.getType() + ", " + animal.getAge() + "살) (이)가 등록되었습니다.");
+    }
+
+    private static void playAnimal(Scanner scanner, Zoo zoo) {
+        zoo.showAnimals();
+        if (zoo.getAnimalsSize() == 0) {
+            return;
+        }
+
+        int index = readInt(scanner, "함께 놀 동물을 선택하세요: ");
+        Animal animal = zoo.getAnimalByIndex(index);
+
+        if (animal == null) {
+            return;
+        }
+
+        animal.play();
     }
 }
