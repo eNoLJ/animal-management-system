@@ -1,3 +1,4 @@
+import java.awt.desktop.AboutEvent;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -29,8 +30,19 @@ public class Main {
                 case 5:
                     showAnimalStatus(scanner, zoo);
                     break;
+                case 6:
+                    hearAnimalSound(scanner, zoo);
+                    break;
+                case 7:
+                    System.out.println("프로그램을 종료합니다.");
+                    running = false;
+                    break;
+                default:
+                    System.out.println("잘못된 메뉴입니다. 다시 선택하세요.");
             }
         }
+
+        scanner.close();
     }
 
     private static void showMenu() {
@@ -124,5 +136,21 @@ public class Main {
         }
 
         animal.showStatus();
+    }
+
+    private static void hearAnimalSound(Scanner scanner, Zoo zoo) {
+        zoo.showAnimals();
+        if (zoo.getAnimalsSize() == 0) {
+            return;
+        }
+
+        int index = readInt(scanner, "울음소리를 들을 동물을 선택하세요: ");
+        Animal animal = zoo.getAnimalByIndex(index);
+
+        if (animal == null) {
+            return;
+        }
+
+        animal.makeSound();
     }
 }
