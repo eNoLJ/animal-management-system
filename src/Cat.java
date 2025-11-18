@@ -4,7 +4,13 @@ public class Cat extends Animal {
         super(name, age);
     }
 
+    @Override
     public void makeSound() {
         System.out.println("야옹");
+    }
+
+    @Override
+    public String getType() {
+        return "고양이";
     }
 }

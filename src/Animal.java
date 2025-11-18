@@ -1,4 +1,4 @@
-public class Animal {
+public abstract class Animal {
 
     private String name;
 
@@ -53,4 +53,8 @@ public class Animal {
         System.out.println("배고픔: " + hunger);
         System.out.println("행복도: " + happiness);
     }
+
+    public abstract void makeSound();
+
+    public abstract String getType();
 }
