@@ -1,3 +1,5 @@
+import Animals.Animal;
+
 import java.util.ArrayList;
 import java.util.List;
 

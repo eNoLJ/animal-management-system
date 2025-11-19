@@ -1,4 +1,6 @@
-import java.awt.desktop.AboutEvent;
+import Animals.Animal;
+import Species.*;
+
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -72,7 +74,17 @@ public class Main {
         System.out.print("동물 이름을 입력하세요: ");
         String name = scanner.next();
         int age = readInt(scanner, "동물 나이를 입력하세요: ");
-        int animalType = readInt(scanner, "동물 종류를 선택하세요 (1.강아지, 2.고양이): ");
+        System.out.println("동물 종류를 선택하세요:");
+        System.out.println("1. 강아지");
+        System.out.println("2. 고양이");
+        System.out.println("3. 독수리");
+        System.out.println("4. 펭귄");
+        System.out.println("5. 사자");
+        System.out.println("6. 코끼리");
+        System.out.println("7. 뱀");
+        System.out.println("8. 거북이");
+
+        int animalType = readInt(scanner, "선택: ");
         Animal animal;
 
         switch (animalType) {
@@ -81,6 +93,24 @@ public class Main {
                 break;
             case 2:
                 animal = new Cat(name, age);
+                break;
+            case 3:
+                animal = new Eagle(name, age);
+                break;
+            case 4:
+                animal = new Penguin(name, age);
+                break;
+            case 5:
+                animal = new Lion(name, age);
+                break;
+            case 6:
+                animal = new Elephant(name, age);
+                break;
+            case 7:
+                animal = new Snake(name, age);
+                break;
+            case 8:
+                animal = new Turtle(name, age);
                 break;
             default:
                 System.out.println("잘못된 동물 종류입니다. 등록을 취소합니다.");
