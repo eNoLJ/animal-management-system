@@ -40,6 +40,12 @@ public class Main {
                     userSpecialAbility(scanner, zoo);
                     break;
                 case 8:
+                    System.out.println("사육사 관리");
+                    break;
+                case 9:
+                    zoo.showStatistics();
+                    break;
+                case 10:
                     System.out.println("프로그램을 종료합니다.");
                     running = false;
                     break;
@@ -60,7 +66,9 @@ public class Main {
         System.out.println("5. 동물 상태 확인");
         System.out.println("6. 울음소리 듣기");
         System.out.println("7. 특별 능력 사용");
-        System.out.println("8. 종료");
+        System.out.println("8. 사육사 관리");
+        System.out.println("9. 통계 보기");
+        System.out.println("10. 종료");
     }
 
     private static int readInt(Scanner scanner, String message) {

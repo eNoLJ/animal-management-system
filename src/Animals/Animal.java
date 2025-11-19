@@ -13,7 +13,7 @@ public abstract class Animal {
     public Animal(String name, int age) {
         this.name = name;
         this.age = age;
-        this.hunger = 50;
+        this.hunger = 80;
         this.happiness = 50;
     }
 
