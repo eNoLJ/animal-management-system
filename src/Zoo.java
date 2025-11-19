@@ -1,4 +1,5 @@
 import Animals.Animal;
+import ability.SpecialAbility;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,6 +21,20 @@ public class Zoo {
         for (int i = 0; i < animals.size(); i++) {
             Animal animal = animals.get(i);
             System.out.println(i + 1 + ". " + animal.getName() + " (" + animal.getType() + ", " + animal.getAge() + "살)");
+        }
+    }
+
+    public void showAnimalAbility() {
+        if (animals.isEmpty()) {
+            System.out.println("등록된 동물이 없습니다.");
+            return;
+        }
+
+        for (int i = 0; i < animals.size(); i++) {
+            Animal animal = animals.get(i);
+            if (animal instanceof SpecialAbility specialAbility) {
+                System.out.println(i + 1 + ". " + animal.getName() + " (" + animal.getType() +") - " + specialAbility.getAbilityName() + " 능력");
+            }
         }
     }
 

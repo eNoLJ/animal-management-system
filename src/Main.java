@@ -1,5 +1,6 @@
 import Animals.Animal;
 import Species.*;
+import ability.SpecialAbility;
 
 import java.util.InputMismatchException;
 import java.util.Scanner;
@@ -36,6 +37,9 @@ public class Main {
                     hearAnimalSound(scanner, zoo);
                     break;
                 case 7:
+                    userSpecialAbility(scanner, zoo);
+                    break;
+                case 8:
                     System.out.println("프로그램을 종료합니다.");
                     running = false;
                     break;
@@ -55,7 +59,8 @@ public class Main {
         System.out.println("4. 먹이주기");
         System.out.println("5. 동물 상태 확인");
         System.out.println("6. 울음소리 듣기");
-        System.out.println("7. 종료");
+        System.out.println("7. 특별 능력 사용");
+        System.out.println("8. 종료");
     }
 
     private static int readInt(Scanner scanner, String message) {
@@ -182,5 +187,25 @@ public class Main {
         }
 
         animal.makeSound();
+    }
+
+    private static void userSpecialAbility(Scanner scanner, Zoo zoo) {
+        zoo.showAnimalAbility();
+        if (zoo.getAnimalsSize() == 0) {
+            return;
+        }
+
+        int index = readInt(scanner, "특별 능력을 사용할 동물을 선택하세요: ");
+        Animal animal = zoo.getAnimalByIndex(index);
+
+        if (animal == null) {
+            return;
+        }
+
+        if (animal instanceof SpecialAbility specialAbility) {
+            specialAbility.useAbility();
+        } else {
+            System.out.println("특별 능력이 없습니다.");
+        }
     }
 }
